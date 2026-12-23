@@ -1,0 +1,25 @@
+name: Publicar web
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v6
+
+      - name: Entrar a AWS
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::819051088565:role/github-deploy
+          aws-region: us-east-1
+
+      - name: Subir la página
+        run: aws s3 cp index.html s3://my-first-web-con-github-atrujillo94/index.html
